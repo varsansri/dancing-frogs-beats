@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cute Dancing Frogs to Trending DJ Beats — DTB Academy</title>
+<meta name="description" content="Watch 8 adorable CSS-animated frogs dance to 10 trending DJ songs. Tap any song and see the frogs go crazy! Free, fun, and shareable.">
+<meta name="keywords" content="dancing frogs, cute frogs animation, trending songs 2024, frog dance, animated frogs, funny frogs">
+<link rel="canonical" href="https://varsansri.github.io/dancing-frogs-beats/">
+<meta property="og:title" content="Cute Dancing Frogs — 10 Trending DJ Beats">
+<meta property="og:description" content="8 adorable animated frogs dancing to Espresso, Flowers, Blinding Lights and more. Tap a song!">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cute Dancing Frogs to Trending DJ Beats",
+  "url": "https://varsansri.github.io/dancing-frogs-beats/",
+  "description": "8 animated CSS frogs dancing to 10 trending songs with beat visualizer",
+  "applicationCategory": "EntertainmentApplication",
+  "operatingSystem": "Any",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;--surface:#111118;--border:rgba(255,255,255,0.08);
+  --text:#efefef;--muted:#6b6b80;--radius:14px;--accent:#a8f040;
+  --stage-bg:#1a1a2e;
+}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;min-height:100vh;padding-bottom:60px;}
+.wrap{max-width:520px;margin:0 auto;padding:16px 12px}
+.header{text-align:center;padding:20px 0 16px}
+.logo{display:inline-block;background:rgba(168,240,64,0.1);border:1px solid rgba(168,240,64,0.3);color:#a8f040;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 16px;border-radius:20px;margin-bottom:12px;}
+h1{font-size:clamp(20px,6vw,28px);font-weight:800;line-height:1.2;margin-bottom:8px}
+.sub{color:var(--muted);font-size:13px}
+
+/* STAGE */
+.stage{
+  border-radius:18px;overflow:hidden;
+  border:2px solid var(--border);
+  transition:border-color .3s;
+  margin-bottom:14px;
+  position:relative;
+}
+.stage-bg{
+  background:var(--stage-bg);
+  padding:20px 12px 12px;
+  transition:background 0.8s ease;
+  min-height:220px;
+  display:flex;flex-direction:column;align-items:center;
+}
+.now-playing{
+  font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,255,255,0.5);margin-bottom:4px;
+}
+.song-title{
+  font-size:15px;font-weight:800;color:#fff;margin-bottom:16px;
+  text-align:center;
+}
+.frogs-row{
+  display:flex;gap:6px;align-items:flex-end;justify-content:center;
+  flex-wrap:wrap;
+  width:100%;
+}
+
+/* FROG BASE */
+.frog{position:relative;display:flex;flex-direction:column;align-items:center;cursor:pointer;width:52px;}
+.frog-body{
+  position:relative;
+  width:44px;height:38px;
+  border-radius:50% 50% 45% 45%;
+  flex-shrink:0;
+}
+.frog-belly{
+  position:absolute;bottom:4px;left:50%;transform:translateX(-50%);
+  width:28px;height:20px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.15);
+}
+.eye-l,.eye-r{
+  position:absolute;top:-10px;
+  width:14px;height:14px;
+  border-radius:50%;
+  background:inherit;
+  border:2px solid rgba(0,0,0,0.2);
+  display:flex;align-items:center;justify-content:center;
+}
+.eye-l{left:4px}
+.eye-r{right:4px}
+.pupil{width:6px;height:6px;border-radius:50%;background:#111;position:relative;}
+.pupil::after{content:'';position:absolute;top:1px;left:1px;width:2px;height:2px;border-radius:50%;background:rgba(255,255,255,0.8);}
+.mouth{
+  position:absolute;bottom:7px;left:50%;transform:translateX(-50%);
+  width:16px;height:6px;
+  border-bottom:2.5px solid rgba(0,0,0,0.3);
+  border-radius:0 0 10px 10px;
+  transition:all 0.2s;
+}
+.frog-label{font-size:9px;color:rgba(255,255,255,0.5);margin-top:4px;text-align:center;font-weight:600;}
+
+/* LEGS */
+.leg-l,.leg-r{
+  position:absolute;bottom:-8px;
+  width:12px;height:16px;
+  border-radius:4px;
+}
+.leg-l{left:-4px;transform-origin:top center;}
+.leg-r{right:-4px;transform-origin:top center;}
+.foot-l,.foot-r{
+  position:absolute;bottom:-6px;
+  width:18px;height:8px;
+  border-radius:4px 4px 6px 6px;
+}
+.foot-l{left:-6px;}
+.foot-r{right:-6px;}
+
+/* ARMS */
+.arm-l,.arm-r{
+  position:absolute;top:12px;
+  width:10px;height:14px;
+  border-radius:5px;
+}
+.arm-l{left:-8px;transform-origin:top right;}
+.arm-r{right:-8px;transform-origin:top left;}
+
+/* FROG COLORS */
+.frog-green .frog-body{background:#4caf50;}
+.frog-green .leg-l,.frog-green .leg-r,.frog-green .foot-l,.frog-green .foot-r,.frog-green .arm-l,.frog-green .arm-r{background:#388e3c;}
+.frog-blue .frog-body{background:#2196f3;}
+.frog-blue .leg-l,.frog-blue .leg-r,.frog-blue .foot-l,.frog-blue .foot-r,.frog-blue .arm-l,.frog-blue .arm-r{background:#1565c0;}
+.frog-purple .frog-body{background:#9c27b0;}
+.frog-purple .leg-l,.frog-purple .leg-r,.frog-purple .foot-l,.frog-purple .foot-r,.frog-purple .arm-l,.frog-purple .arm-r{background:#6a1b9a;}
+.frog-pink .frog-body{background:#e91e8c;}
+.frog-pink .leg-l,.frog-pink .leg-r,.frog-pink .foot-l,.frog-pink .foot-r,.frog-pink .arm-l,.frog-pink .arm-r{background:#ad1457;}
+.frog-gold .frog-body{background:#f5a623;}
+.frog-gold .leg-l,.frog-gold .leg-r,.frog-gold .foot-l,.frog-gold .foot-r,.frog-gold .arm-l,.frog-gold .arm-r{background:#e65100;}
+.frog-red .frog-body{background:#f44336;}
+.frog-red .leg-l,.frog-red .leg-r,.frog-red .foot-l,.frog-red .foot-r,.frog-red .arm-l,.frog-red .arm-r{background:#b71c1c;}
+.frog-darkgreen .frog-body{background:#2e7d32;}
+.frog-darkgreen .leg-l,.frog-darkgreen .leg-r,.frog-darkgreen .foot-l,.frog-darkgreen .foot-r,.frog-darkgreen .arm-l,.frog-darkgreen .arm-r{background:#1b5e20;}
+.frog-cosmic .frog-body{background:#7e57c2;}
+.frog-cosmic .leg-l,.frog-cosmic .leg-r,.frog-cosmic .foot-l,.frog-cosmic .foot-r,.frog-cosmic .arm-l,.frog-cosmic .arm-r{background:#4527a0;}
+
+/* ===== DANCE ANIMATIONS ===== */
+/* bounce */
+@keyframes bounce{0%,100%{transform:translateY(0) scaleY(1)}30%{transform:translateY(-18px) scaleY(0.92)}50%{transform:translateY(-22px) scaleY(0.88)}70%{transform:translateY(-12px) scaleY(0.95)}}
+/* spin */
+@keyframes spin{0%{transform:rotate(0deg) scale(1)}25%{transform:rotate(90deg) scale(1.1)}50%{transform:rotate(180deg) scale(0.9)}75%{transform:rotate(270deg) scale(1.1)}100%{transform:rotate(360deg) scale(1)}}
+/* wiggle */
+@keyframes wiggle{0%,100%{transform:rotate(0deg)}15%{transform:rotate(-18deg)}30%{transform:rotate(18deg)}45%{transform:rotate(-12deg)}60%{transform:rotate(12deg)}75%{transform:rotate(-6deg)}}
+/* pump */
+@keyframes pump{0%,100%{transform:scaleY(1) scaleX(1)}25%{transform:scaleY(0.8) scaleX(1.2)}50%{transform:scaleY(1.25) scaleX(0.85)}75%{transform:scaleY(0.85) scaleX(1.15)}}
+/* headbang */
+@keyframes headbang{0%,100%{transform:rotate(0deg)}20%{transform:rotate(-25deg)}40%{transform:rotate(20deg)}60%{transform:rotate(-20deg)}80%{transform:rotate(15deg)}}
+/* float */
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}33%{transform:translateY(-20px) rotate(8deg)}66%{transform:translateY(-12px) rotate(-8deg)}}
+/* crazy */
+@keyframes crazy{0%{transform:rotate(0) scale(1) translateY(0)}10%{transform:rotate(30deg) scale(1.2) translateY(-8px)}20%{transform:rotate(-30deg) scale(0.8) translateY(-16px)}30%{transform:rotate(45deg) scale(1.3) translateY(-4px)}40%{transform:rotate(-45deg) scale(0.85) translateY(-12px)}50%{transform:rotate(180deg) scale(1.1) translateY(0)}60%{transform:rotate(135deg) scale(0.75) translateY(-20px)}70%{transform:rotate(-90deg) scale(1.25) translateY(-8px)}80%{transform:rotate(270deg) scale(1) translateY(-14px)}90%{transform:rotate(-180deg) scale(0.9) translateY(-4px)}100%{transform:rotate(360deg) scale(1) translateY(0)}}
+/* slide */
+@keyframes slide{0%,100%{transform:translateX(0)}25%{transform:translateX(12px) scaleX(1.05)}75%{transform:translateX(-12px) scaleX(0.95)}}
+/* twerk */
+@keyframes twerk{0%,100%{transform:translateY(0) rotate(0deg) scaleX(1)}20%{transform:translateY(-6px) rotate(-12deg) scaleX(0.95)}40%{transform:translateY(-2px) rotate(12deg) scaleX(1.05)}60%{transform:translateY(-8px) rotate(-10deg) scaleX(0.97)}80%{transform:translateY(-3px) rotate(10deg) scaleX(1.03)}}
+/* moonwalk */
+@keyframes moonwalk{0%,100%{transform:translateX(0) skewX(0deg)}30%{transform:translateX(-10px) skewX(-8deg)}60%{transform:translateX(10px) skewX(8deg)}}
+
+/* ARM animations */
+@keyframes armwave{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(40deg)}}
+@keyframes armpump{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-60deg)}}
+@keyframes armcrazy{0%{transform:rotate(0deg)}25%{transform:rotate(90deg)}50%{transform:rotate(-90deg)}75%{transform:rotate(45deg)}100%{transform:rotate(0deg)}}
+
+/* EYE animations */
+@keyframes eyebig{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
+@keyframes eyespin{0%,100%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes eyepop{0%,70%,100%{transform:scale(1)}35%{transform:scale(1.8) translateY(-2px)}}
+
+/* MOUTH */
+@keyframes mouthopen{0%,100%{height:6px;border-radius:0 0 10px 10px;border-bottom:2.5px solid rgba(0,0,0,0.3);border-top:none}50%{height:12px;border-radius:0 0 14px 14px}}
+@keyframes mouthscream{0%,100%{height:6px;width:16px}30%{height:14px;width:20px;border-radius:50%}60%{height:10px;width:18px}}
+
+/* LEG animations */
+@keyframes legkick{0%,100%{transform:rotate(0deg)}50%{transform:rotate(40deg)}}
+@keyframes legjump{0%,100%{transform:scaleY(1)}50%{transform:scaleY(0.6)}}
+
+/* ACTIVE STATE — dancing classes */
+.dancing-bounce{animation:bounce var(--spd) ease-in-out infinite}
+.dancing-spin{animation:spin var(--spd) linear infinite}
+.dancing-wiggle{animation:wiggle var(--spd) ease-in-out infinite}
+.dancing-pump{animation:pump var(--spd) ease-in-out infinite}
+.dancing-headbang{animation:headbang var(--spd) ease-in-out infinite}
+.dancing-float{animation:float var(--spd) ease-in-out infinite}
+.dancing-crazy{animation:crazy var(--spd) linear infinite}
+.dancing-slide{animation:slide var(--spd) ease-in-out infinite}
+.dancing-twerk{animation:twerk var(--spd) ease-in-out infinite}
+.dancing-moonwalk{animation:moonwalk var(--spd) ease-in-out infinite}
+
+.dancing-bounce .arm-l,.dancing-twerk .arm-l,.dancing-slide .arm-l{animation:armwave var(--spd) ease-in-out infinite}
+.dancing-bounce .arm-r,.dancing-twerk .arm-r,.dancing-slide .arm-r{animation:armwave var(--spd) ease-in-out infinite reverse}
+.dancing-headbang .arm-l,.dancing-pump .arm-l,.dancing-crazy .arm-l{animation:armpump calc(var(--spd) * 0.5) ease-in-out infinite}
+.dancing-headbang .arm-r,.dancing-pump .arm-r,.dancing-crazy .arm-r{animation:armpump calc(var(--spd) * 0.5) ease-in-out infinite reverse}
+.dancing-spin .arm-l,.dancing-wiggle .arm-l,.dancing-float .arm-l,.dancing-moonwalk .arm-l{animation:armcrazy var(--spd) linear infinite}
+.dancing-spin .arm-r,.dancing-wiggle .arm-r,.dancing-float .arm-r,.dancing-moonwalk .arm-r{animation:armcrazy var(--spd) linear infinite reverse}
+
+.dancing-crazy .eye-l,.dancing-spin .eye-l{animation:eyespin calc(var(--spd)*0.7) linear infinite}
+.dancing-crazy .eye-r,.dancing-spin .eye-r{animation:eyespin calc(var(--spd)*0.7) linear infinite reverse}
+.dancing-bounce .eye-l,.dancing-bounce .eye-r,.dancing-pump .eye-l,.dancing-pump .eye-r{animation:eyebig var(--spd) ease-in-out infinite}
+.dancing-headbang .eye-l,.dancing-headbang .eye-r,.dancing-wiggle .eye-l,.dancing-wiggle .eye-r{animation:eyepop var(--spd) ease-in-out infinite}
+
+.dancing-crazy .mouth,.dancing-headbang .mouth,.dancing-spin .mouth{animation:mouthscream var(--spd) ease-in-out infinite}
+.dancing-bounce .mouth,.dancing-pump .mouth,.dancing-wiggle .mouth,.dancing-slide .mouth,.dancing-twerk .mouth,.dancing-float .mouth,.dancing-moonwalk .mouth{animation:mouthopen var(--spd) ease-in-out infinite}
+
+.dancing-bounce .leg-l,.dancing-twerk .leg-l,.dancing-pump .leg-l{animation:legjump var(--spd) ease-in-out infinite}
+.dancing-bounce .leg-r,.dancing-twerk .leg-r,.dancing-pump .leg-r{animation:legjump var(--spd) ease-in-out infinite 0.1s}
+.dancing-crazy .leg-l,.dancing-headbang .leg-l,.dancing-slide .leg-l,.dancing-wiggle .leg-l{animation:legkick var(--spd) ease-in-out infinite}
+.dancing-crazy .leg-r,.dancing-headbang .leg-r,.dancing-slide .leg-r,.dancing-wiggle .leg-r{animation:legkick var(--spd) ease-in-out infinite reverse}
+
+/* IDLE — gentle sway */
+@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.frog{animation:idle 2s ease-in-out infinite}
+
+/* BEAT VISUALIZER */
+.visualizer{
+  display:flex;gap:3px;align-items:flex-end;justify-content:center;
+  height:36px;margin-top:12px;width:100%;
+}
+.bar{
+  width:8px;border-radius:3px 3px 0 0;
+  background:var(--bar-color,#a8f040);
+  height:4px;
+  transition:background .3s;
+}
+@keyframes barbeat{0%,100%{height:4px}50%{height:var(--h,20px)}}
+
+/* SONG BUTTONS */
+.songs-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:16px 0 10px;}
+.songs-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px;}
+.song-btn{
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:12px;padding:12px 10px;cursor:pointer;
+  text-align:left;transition:border-color .2s,background .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.song-btn.active{border-color:var(--btn-color,#a8f040);background:rgba(168,240,64,0.07);}
+.song-btn:active{transform:scale(.97)}
+.song-emoji{font-size:18px;display:block;margin-bottom:4px}
+.song-name{font-size:12px;font-weight:700;color:var(--text);display:block;line-height:1.3}
+.song-artist{font-size:10px;color:var(--muted);display:block;margin-top:2px}
+.song-bpm{font-size:10px;font-weight:700;display:block;margin-top:4px}
+
+/* FAQ + SEO */
+.section-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:24px 0 12px;}
+.faq-list{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.faq-item summary{padding:12px 16px;font-size:13px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--text);-webkit-tap-highlight-color:transparent}
+.faq-item summary::after{content:'›';font-size:18px;color:#a8f040;transition:transform .2s;flex-shrink:0;margin-left:8px}
+.faq-item[open] summary::after{transform:rotate(90deg)}
+.faq-item p{padding:0 16px 12px;font-size:12px;color:var(--muted);line-height:1.6}
+.seo-text{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:12px}
+.seo-text h2{font-size:14px;font-weight:700;margin-bottom:10px;color:var(--text)}
+.seo-text p{font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:10px}
+.seo-text p:last-child{margin-bottom:0}
+.tg-banner{background:linear-gradient(135deg,rgba(168,240,64,.09),rgba(168,240,64,.03));border:1px solid rgba(168,240,64,.28);border-radius:var(--radius);padding:18px;margin-top:20px;text-align:center;}
+.tg-banner p{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.5}
+.tg-banner p strong{color:#a8f040}
+.tg-btn{display:inline-flex;align-items:center;gap:8px;background:#a8f040;color:#000;font-weight:800;font-size:13px;padding:12px 24px;border-radius:9px;text-decoration:none;transition:opacity .2s;}
+.tg-btn:active{opacity:.85}
+footer{text-align:center;margin-top:28px;font-size:11px;color:var(--muted);opacity:.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="header">
+    <div class="logo">DTB Academy</div>
+    <h1>🐸 Cute Dancing Frogs</h1>
+    <p class="sub">Pick a trending beat — watch the frogs go crazy!</p>
+  </header>
+
+  <div class="stage" id="stage">
+    <div class="stage-bg" id="stageBg">
+      <div class="now-playing" id="nowPlayingLabel">TAP A SONG BELOW</div>
+      <div class="song-title" id="songTitle">Choose your vibe ✨</div>
+      <div class="frogs-row" id="frogsRow">
+        <!-- Frogs built by JS -->
+      </div>
+      <div class="visualizer" id="visualizer">
+        <!-- Bars built by JS -->
+      </div>
+    </div>
+  </div>
+
+  <div class="songs-label">🎵 10 Trending Songs</div>
+  <div class="songs-grid" id="songsGrid">
+    <!-- Song buttons built by JS -->
+  </div>
+
+  <section>
+    <div class="section-label">Frequently Asked Questions</div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Why are frogs used in memes and dancing videos?</summary>
+        <p>Frogs became one of the internet's most beloved meme animals thanks to classics like Pepe the Frog, Kermit, and "It's Wednesday my dudes." Their round bodies and wide eyes make them naturally expressive and perfect for exaggerated animations. The dancing frog genre exploded on TikTok and YouTube Shorts in 2023–2024.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What are the trending DJ songs in 2024?</summary>
+        <p>The top trending songs of 2024 include Espresso by Sabrina Carpenter, Flowers by Miley Cyrus, Levitating by Dua Lipa, As It Was by Harry Styles, and Shake It Off by Taylor Swift. Dance remixes and DJ versions of these tracks dominated clubs, social media, and streaming platforms globally.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is this tool free to use and share?</summary>
+        <p>Yes — 100% free, no signup, no ads. Share it with friends by copying the link. Works on iPhone, Android, and desktop. Built by DTB Academy as a free fun tool for the community.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do I make my own dancing frog animation?</summary>
+        <p>You can create CSS-art frogs like these using HTML divs, border-radius for body shapes, and CSS keyframe animations for movement. Each frog here uses @keyframes with translateY, rotate, and scale transforms. The speed is controlled by a CSS variable --spd that changes with each song's BPM.</p>
+      </details>
+    </div>
+    <div class="seo-text">
+      <h2>Cute Animated Frogs Dancing to Trending Beats</h2>
+      <p>This fun interactive page features 8 uniquely colored CSS-art frogs — Ribbit Rex (green), Bluebell (blue), Purplepatch (purple), Peachy (pink), Goldy (gold), Spicy (red), Noir (dark), and Cosmic (purple) — each with their own personality and dance style. Select any of the 10 trending songs and watch all 8 frogs erupt into synchronized, BPM-accurate dance animations.</p>
+      <p>Each song triggers a different dance: bouncing to Espresso, moonwalking to Billie Jean, spinning wildly to Levitating, headbanging to Blinding Lights, and going absolutely crazy to Dance Monkey. The beat visualizer bars at the bottom of the stage pulse in time with each song's tempo, and the stage background shifts to a thematic color for every track.</p>
+      <p>Built purely with HTML, CSS, and JavaScript — no libraries, no backend, no installation. Works perfectly on mobile. Share with friends, use in streams, or just enjoy the chaos of 8 frogs losing their minds to your favorite songs.</p>
+    </div>
+  </section>
+
+  <div class="tg-banner">
+    <p>More free fun tools every week. For <strong>daily trading signals and money strategies</strong> join our Telegram.</p>
+    <a href="https://t.me/DTB_Academy" target="_blank" rel="noopener noreferrer" class="tg-btn">📊 Join DTB Academy Free →</a>
+  </div>
+  <footer>© DTB Academy · Free tools, no catch</footer>
+</div>
+
+<script>
+const SONGS = [
+  {id:'espresso',name:'Espresso',artist:'Sabrina Carpenter',emoji:'☕',bpm:108,dance:'bounce',color:'#f5a623',stage:'linear-gradient(135deg,#2d1b00,#1a0f00)',barColor:'#f5a623'},
+  {id:'flowers',name:'Flowers',artist:'Miley Cyrus',emoji:'🌸',bpm:120,dance:'wiggle',color:'#ff80ab',stage:'linear-gradient(135deg,#2d001a,#1a0010)',barColor:'#ff80ab'},
+  {id:'blinding',name:'Blinding Lights',artist:'The Weeknd',emoji:'💡',bpm:171,dance:'headbang',color:'#ff4557',stage:'linear-gradient(135deg,#2d0000,#1a0000)',barColor:'#ff4557'},
+  {id:'uptown',name:'Uptown Funk',artist:'Bruno Mars',emoji:'🕺',bpm:115,dance:'slide',color:'#ffd600',stage:'linear-gradient(135deg,#2d2200,#1a1500)',barColor:'#ffd600'},
+  {id:'monkey',name:'Dance Monkey',artist:'Tones and I',emoji:'🐒',bpm:98,dance:'crazy',color:'#69f0ae',stage:'linear-gradient(135deg,#002d1a,#001a0f)',barColor:'#69f0ae'},
+  {id:'badguy',name:'bad guy',artist:'Billie Eilish',emoji:'😈',bpm:135,dance:'twerk',color:'#b2ff59',stage:'linear-gradient(135deg,#0a2d00,#061a00)',barColor:'#b2ff59'},
+  {id:'levitating',name:'Levitating',artist:'Dua Lipa',emoji:'🪐',bpm:103,dance:'spin',color:'#e040fb',stage:'linear-gradient(135deg,#1a0030,#0f001a)',barColor:'#e040fb'},
+  {id:'shapeof',name:'Shape of You',artist:'Ed Sheeran',emoji:'❤️',bpm:96,dance:'pump',color:'#ff6b35',stage:'linear-gradient(135deg,#2d1000,#1a0800)',barColor:'#ff6b35'},
+  {id:'asitwas',name:'As It Was',artist:'Harry Styles',emoji:'🌈',bpm:174,dance:'float',color:'#40c4ff',stage:'linear-gradient(135deg,#00102d,#000a1a)',barColor:'#40c4ff'},
+  {id:'shakeitoff',name:'Shake It Off',artist:'Taylor Swift',emoji:'🎀',bpm:160,dance:'moonwalk',color:'#f48fb1',stage:'linear-gradient(135deg,#2d0020,#1a0012)',barColor:'#f48fb1'},
+];
+
+const FROGS = [
+  {name:'Ribbit Rex',type:'green',delay:0},
+  {name:'Bluebell',type:'blue',delay:0.08},
+  {name:'Purplepatch',type:'purple',delay:0.16},
+  {name:'Peachy',type:'pink',delay:0.24},
+  {name:'Goldy',type:'gold',delay:0.32},
+  {name:'Spicy',type:'red',delay:0.4},
+  {name:'Noir',type:'darkgreen',delay:0.48},
+  {name:'Cosmic',type:'cosmic',delay:0.56},
+];
+
+let currentSong = null;
+let barAnimations = [];
+
+function buildFrogs(){
+  const row = document.getElementById('frogsRow');
+  FROGS.forEach((f,i)=>{
+    const el = document.createElement('div');
+    el.className = `frog frog-${f.type}`;
+    el.id = `frog${i}`;
+    el.style.setProperty('--spd','1s');
+    el.innerHTML = `
+      <div class="frog-body">
+        <div class="eye-l"><div class="pupil"></div></div>
+        <div class="eye-r"><div class="pupil"></div></div>
+        <div class="frog-belly"></div>
+        <div class="mouth"></div>
+        <div class="arm-l"></div>
+        <div class="arm-r"></div>
+        <div class="leg-l"></div>
+        <div class="leg-r"></div>
+        <div class="foot-l"></div>
+        <div class="foot-r"></div>
+      </div>
+      <div class="frog-label">${f.name.split(' ')[0]}</div>
+    `;
+    row.appendChild(el);
+  });
+}
+
+function buildVisualizer(){
+  const viz = document.getElementById('visualizer');
+  for(let i=0;i<20;i++){
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.id = `bar${i}`;
+    viz.appendChild(bar);
+  }
+}
+
+function buildSongButtons(){
+  const grid = document.getElementById('songsGrid');
+  SONGS.forEach(s=>{
+    const btn = document.createElement('button');
+    btn.className = 'song-btn';
+    btn.id = `btn-${s.id}`;
+    btn.style.setProperty('--btn-color',s.color);
+    btn.innerHTML = `
+      <span class="song-emoji">${s.emoji}</span>
+      <span class="song-name">${s.name}</span>
+      <span class="song-artist">${s.artist}</span>
+      <span class="song-bpm" style="color:${s.color}">${s.bpm} BPM</span>
+    `;
+    btn.addEventListener('click',()=>playSong(s));
+    grid.appendChild(btn);
+  });
+}
+
+function stopAll(){
+  if(currentSong) clearBars();
+  FROGS.forEach((_,i)=>{
+    const el = document.getElementById(`frog${i}`);
+    if(el) el.className = `frog frog-${FROGS[i].type}`;
+  });
+}
+
+function playSong(song){
+  stopAll();
+  currentSong = song;
+
+  // Update UI
+  document.getElementById('nowPlayingLabel').textContent = '▶ NOW PLAYING';
+  document.getElementById('songTitle').textContent = `${song.emoji} ${song.name} — ${song.artist}`;
+  document.getElementById('stageBg').style.background = song.stage;
+  document.querySelector('.stage').style.borderColor = song.color+'55';
+
+  // Mark active button
+  document.querySelectorAll('.song-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(`btn-${song.id}`).classList.add('active');
+
+  // Calculate animation speed from BPM
+  const spd = (60 / song.bpm).toFixed(3) + 's';
+
+  // Animate frogs
+  FROGS.forEach((f,i)=>{
+    const el = document.getElementById(`frog${i}`);
+    if(!el) return;
+    el.style.setProperty('--spd', spd);
+    el.style.animationDelay = f.delay + 's';
+    el.className = `frog frog-${f.type} dancing-${song.dance}`;
+  });
+
+  // Animate bars
+  animateBars(song);
+}
+
+function animateBars(song){
+  const spd = 60/song.bpm;
+  for(let i=0;i<20;i++){
+    const bar = document.getElementById(`bar${i}`);
+    if(!bar) continue;
+    const h = 8 + Math.random()*28;
+    bar.style.setProperty('--h', h+'px');
+    bar.style.background = song.barColor;
+    bar.style.animation = `barbeat ${(spd * (0.5 + Math.random()*0.8)).toFixed(2)}s ease-in-out infinite ${(Math.random()*spd*0.5).toFixed(2)}s`;
+  }
+}
+
+function clearBars(){
+  for(let i=0;i<20;i++){
+    const bar = document.getElementById(`bar${i}`);
+    if(bar){bar.style.animation='';bar.style.height='4px';}
+  }
+}
+
+buildFrogs();
+buildVisualizer();
+buildSongButtons();
+</script>
+</body>
+</html>
